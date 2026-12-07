@@ -65,7 +65,18 @@ export function CursorTrailCanvas() {
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: true });
 
+    let hadDots = false;
     const tick = () => {
+      if (dots.length === 0) {
+        if (hadDots) {
+          ctx.clearRect(0, 0, width, height);
+          hadDots = false;
+        }
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      hadDots = true;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = dots.length - 1; i >= 0; i--) {

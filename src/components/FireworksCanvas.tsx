@@ -141,7 +141,18 @@ export function FireworksCanvas() {
       setTimeout(() => launchRocket(), 400);
     }
 
+    let hadParticles = false;
     const tick = () => {
+      if (rockets.length === 0 && sparks.length === 0) {
+        if (hadParticles) {
+          ctx.clearRect(0, 0, width, height);
+          hadParticles = false;
+        }
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      hadParticles = true;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = rockets.length - 1; i >= 0; i--) {

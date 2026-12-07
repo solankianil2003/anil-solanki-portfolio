@@ -115,9 +115,34 @@ export function GalaxyCanvas() {
 
     setTimeout(spawnMeteor, 900);
 
+    // Cache nebula radial gradients on resize instead of allocating every frame
+    let gx = width < 768 ? width * 0.5 : width * 0.74;
+    let gy = width < 768 ? height * 0.25 : height * 0.34;
+    let coreRadius = width < 768 ? 130 : 210;
+    let coreGradNormal = ctx.createRadialGradient(gx, gy, 2, gx, gy, coreRadius);
+    let coreGradBoost = ctx.createRadialGradient(gx, gy, 2, gx, gy, coreRadius);
+
+    const buildNebulaGradients = () => {
+      gx = width < 768 ? width * 0.5 : width * 0.74;
+      gy = width < 768 ? height * 0.25 : height * 0.34;
+      coreRadius = width < 768 ? 130 : 210;
+
+      coreGradNormal = ctx.createRadialGradient(gx, gy, 2, gx, gy, coreRadius);
+      coreGradNormal.addColorStop(0, 'rgba(168, 85, 247, 0.12)');
+      coreGradNormal.addColorStop(0.4, 'rgba(34, 211, 238, 0.07)');
+      coreGradNormal.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+      coreGradBoost = ctx.createRadialGradient(gx, gy, 2, gx, gy, coreRadius);
+      coreGradBoost.addColorStop(0, 'rgba(232, 121, 249, 0.22)');
+      coreGradBoost.addColorStop(0.4, 'rgba(34, 211, 238, 0.14)');
+      coreGradBoost.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    };
+    buildNebulaGradients();
+
     const onResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      buildNebulaGradients();
       for (const s of stars) {
         s.x = Math.random() * width;
         s.y = Math.random() * height;
@@ -149,20 +174,13 @@ export function GalaxyCanvas() {
         ctx.fill();
       }
 
-      // Draw rotating Spiral Galaxy (upper-right cosmic quadrant on desktop, top-center on mobile)
-      const gx = width < 768 ? width * 0.5 : width * 0.74;
-      const gy = width < 768 ? height * 0.25 : height * 0.34;
+      // Draw rotating Spiral Galaxy using cached nebula gradient
       galaxyRotation += boostRef.current ? 0.0022 : 0.0012;
 
-      // Soft nebula core glow
-      const coreGrad = ctx.createRadialGradient(gx, gy, 2, gx, gy, width < 768 ? 130 : 210);
-      coreGrad.addColorStop(0, boostRef.current ? 'rgba(232, 121, 249, 0.22)' : 'rgba(168, 85, 247, 0.12)');
-      coreGrad.addColorStop(0.4, boostRef.current ? 'rgba(34, 211, 238, 0.14)' : 'rgba(34, 211, 238, 0.07)');
-      coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.globalAlpha = 1;
-      ctx.fillStyle = coreGrad;
+      ctx.fillStyle = boostRef.current ? coreGradBoost : coreGradNormal;
       ctx.beginPath();
-      ctx.arc(gx, gy, width < 768 ? 130 : 210, 0, Math.PI * 2);
+      ctx.arc(gx, gy, coreRadius, 0, Math.PI * 2);
       ctx.fill();
 
       // Tilted elliptical spiral galaxy arms

@@ -10,11 +10,11 @@ interface Particle {
 }
 
 const PALETTE = [
-  'rgba(34, 211, 238, 0.65)',  // cyan
-  'rgba(52, 211, 153, 0.65)',  // emerald
-  'rgba(168, 85, 247, 0.65)',  // violet
-  'rgba(244, 114, 182, 0.65)', // pink
-  'rgba(251, 191, 36, 0.60)',  // amber
+  'rgba(34, 211, 238, 0.55)',
+  'rgba(52, 211, 153, 0.55)',
+  'rgba(168, 85, 247, 0.55)',
+  'rgba(244, 114, 182, 0.55)',
+  'rgba(251, 191, 36, 0.50)',
 ];
 
 export function AmbientCanvas() {
@@ -34,13 +34,14 @@ export function AmbientCanvas() {
     let mouse = { x: width / 2, y: height / 2, active: false };
     let rafId = 0;
 
-    const count = Math.min(58, Math.max(24, Math.floor((width * height) / 30000)));
+    // Lightweight particle count for silky-smooth 60fps
+    const count = Math.min(30, Math.max(16, Math.floor((width * height) / 55000)));
     const particles: Particle[] = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.48,
-      vy: (Math.random() - 0.5) * 0.48,
-      radius: Math.random() * 1.8 + 0.9,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      radius: Math.random() * 1.5 + 0.8,
       color: PALETTE[idx % PALETTE.length],
     }));
 
@@ -81,16 +82,13 @@ export function AmbientCanvas() {
           const q = particles[j];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 150) {
-            const grad = ctx.createLinearGradient(p.x, p.y, q.x, q.y);
-            grad.addColorStop(0, p.color.replace('0.65', String((1 - dist / 150) * 0.16)));
-            grad.addColorStop(1, q.color.replace('0.65', String((1 - dist / 150) * 0.16)));
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 19600) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 0.9;
+            ctx.strokeStyle = 'rgba(103, 232, 249, 0.1)';
+            ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
@@ -98,13 +96,12 @@ export function AmbientCanvas() {
         if (mouse.active) {
           const mdx = p.x - mouse.x;
           const mdy = p.y - mouse.y;
-          const mDist = Math.hypot(mdx, mdy);
-          if (mDist < 190) {
+          if (mdx * mdx + mdy * mdy < 32400) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(232, 121, 249, ${(1 - mDist / 190) * 0.32})`;
-            ctx.lineWidth = 1.05;
+            ctx.strokeStyle = 'rgba(232, 121, 249, 0.24)';
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
@@ -127,7 +124,7 @@ export function AmbientCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 opacity-85"
+      className="fixed inset-0 pointer-events-none z-0 opacity-80"
     />
   );
 }

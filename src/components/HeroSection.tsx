@@ -149,18 +149,18 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-screen pt-24 sm:pt-32 pb-12 flex flex-col justify-between overflow-hidden"
     >
-      {/* Multi-color Liquid Morphing Festival Aurora Blobs */}
+      {/* Multi-color GPU-Smooth Festival Aurora Blobs */}
       <motion.div
         style={{ scale: orbScale }}
-        className={`pointer-events-none absolute -top-36 left-1/4 w-[360px] sm:w-[540px] h-[340px] sm:h-[440px] bg-gradient-to-tr ${festival.glowA} blur-[110px] liquid-blob transition-colors duration-700`}
+        className={`pointer-events-none absolute -top-36 left-1/4 w-[320px] sm:w-[500px] h-[300px] sm:h-[400px] bg-gradient-to-tr ${festival.glowA} blur-[75px] liquid-blob transition-colors duration-700`}
       />
       <motion.div
         style={{ scale: orbScale }}
-        className={`pointer-events-none absolute -top-20 right-1/6 w-[360px] sm:w-[560px] h-[340px] sm:h-[460px] bg-gradient-to-bl ${festival.glowB} blur-[120px] liquid-blob transition-colors duration-700`}
+        className={`pointer-events-none absolute -top-20 right-1/6 w-[320px] sm:w-[500px] h-[300px] sm:h-[400px] bg-gradient-to-bl ${festival.glowB} blur-[80px] liquid-blob transition-colors duration-700`}
       />
       <motion.div
         style={{ scale: orbScale }}
-        className="pointer-events-none absolute top-1/3 inset-x-0 mx-auto w-[300px] sm:w-[440px] h-[260px] sm:h-[340px] bg-gradient-to-r from-amber-400/15 via-rose-400/15 to-sky-400/15 blur-[125px] liquid-blob"
+        className="pointer-events-none absolute top-1/3 inset-x-0 mx-auto w-[280px] sm:w-[400px] h-[240px] sm:h-[320px] bg-gradient-to-r from-amber-400/15 via-rose-400/15 to-sky-400/15 blur-[80px] liquid-blob"
       />
 
       {/* Graphic Designer Rotating Orbital SVG Ring */}
